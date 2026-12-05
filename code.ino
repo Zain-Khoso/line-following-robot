@@ -26,8 +26,8 @@ void setup() {
 
 // Function to be called repeatedly while the car is running.
 void loop() {
-  digitalWrite(IN_1, 1)
-  digitalWrite(IN_2, 0)
-  digitalWrite(IN_3, 1)
-  digitalWrite(IN_4, 0)
+  digitalWrite(IN_1, 1);
+  digitalWrite(IN_2, 0);
+  digitalWrite(IN_3, 1);
+  digitalWrite(IN_4, 0);
 }
