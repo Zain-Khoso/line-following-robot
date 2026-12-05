@@ -11,7 +11,8 @@
 #define IN_4 2
 
 // Variables
-int baseSpeed = 150;  // 0-255
+int basePower = 150;  // 0-255
+int rightPowerTrim = 22.353;
 
 // Arduino Setup Function - Runs once at the very start.
 void setup() {
@@ -31,6 +32,6 @@ void loop() {
   digitalWrite(IN_3, HIGH);
   digitalWrite(IN_4, LOW);
 
-  analogWrite(EN_A, baseSpeed);
-  analogWrite(EN_B, baseSpeed);
+  analogWrite(EN_A, basePower - rightPowerTrim);
+  analogWrite(EN_B, basePower);
 }
