@@ -10,6 +10,9 @@
 #define IN_3 4 // Right Motors Controls
 #define IN_4 2
 
+#define IR_LEFT A0 // Left Sensor
+#define IR_RIGHT A1 // Right Sensor
+
 // Variables
 int basePower = 150;  // 0-255
 int rightPowerTrim = 22.353;
@@ -23,15 +26,31 @@ void setup() {
   pinMode(IN_2, OUTPUT);
   pinMode(IN_3, OUTPUT);
   pinMode(IN_4, OUTPUT);
+
+  pinMode(IR_LEFT, INPUT);
+  pinMode(IR_RIGHT, INPUT);
+}
+
+
+// Function to handle the actual logic of the car's movement.
+// negative = reverse, positive = forward
+void drive(int right_speed, int left_speed) {
+  digitalWrite(IN_1, right_speed > 0);
+  digitalWrite(IN_2, right_speed < 0);
+  digitalWrite(IN_3, left_speed > 0);
+  digitalWrite(IN_4, left_speed < 0);
+
+  analogWrite(EN_A, abs(right_speed));
+  analogWrite(EN_B, abs(left_speed));
 }
 
 // Function to be called repeatedly while the car is running.
 void loop() {
-  digitalWrite(IN_1, HIGH);
-  digitalWrite(IN_2, LOW);
-  digitalWrite(IN_3, HIGH);
-  digitalWrite(IN_4, LOW);
+  bool line_on_right = digitalRead(IR_RIGHT);
+  bool line_on_left = digitalRead(IR_LEFT);
 
-  analogWrite(EN_A, basePower - rightPowerTrim);
-  analogWrite(EN_B, basePower);
+  if (!line_on_right && !line_on_left)      drive(basePower - rightPowerTrim, basePower); // Forward
+  else if (line_on_right && !line_on_left)  drive(0, basePower);                          // Turn Right
+  else if (!line_on_right && line_on_left)  drive(basePower - rightPowerTrim, 0);         // Turn Left
+  else                                      drive(0, 0);                                  // Stop
 }
