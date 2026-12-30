@@ -131,8 +131,8 @@ flowchart TD
 
 ## 👥 Team
 
-- **Zain Ul Abdin Khoso**, BS Electrical Engineering, NUTECH
-- **Haiqa Malik**, BS Electrical Engineering, NUTECH
+- **[Zain Ul Abdin Khoso](https://github.com/zain-khoso/lfr)**, BS Electrical Engineering, NUTECH
+- **[Haiqa Malik](https://github.com/haiqa-malik/lfr)**, BS Electrical Engineering, NUTECH
 
 ---
 
