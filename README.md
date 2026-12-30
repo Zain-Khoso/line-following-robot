@@ -132,7 +132,7 @@ flowchart TD
 ## 👥 Team
 
 - **Zain Ul Abdin Khoso**, BS Electrical Engineering, NUTECH
-- **[Teammate Name]**,
+- **Haiqa Malik**, BS Electrical Engineering, NUTECH
 
 ---
 
